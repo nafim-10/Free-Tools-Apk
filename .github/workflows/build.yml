@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    paths: ['index.html']
+    paths: ['index.html', 'project.zip', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -42,5 +42,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/android/app/build/outputs/apk/release/app-release.apk app.apk
-          gh release create "v$GITHUB_RUN_NUMBER" app.apk --title "Version 1.$GITHUB_RUN_NUMBER" --notes "New build" --latest
+          cp build/android/app/build/outputs/apk/release/app-release.apk Tools-Hub.apk
+          gh release create "v$GITHUB_RUN_NUMBER" Tools-Hub.apk --title "Version 1.$GITHUB_RUN_NUMBER" --notes "New build" --latest
